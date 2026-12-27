@@ -1,0 +1,269 @@
+/* The page is built from the game's own graphics; build.py copies them. */
+:root {
+  --sky: #7a68e8;
+  --ink: #17163f;
+  --snow: #f4f9ff;
+  --snow-shadow: #a9c8ea;
+  --ice: #3fb4ea;
+  --ice-dark: #1b6fb0;
+  --outline: #10264a;
+
+  /* Height of the ground image, on which the scenery and Tux stand. */
+  --ground-height: 32px;
+
+  /* As large as fits: 5/3 is the game's 800x480 screen, and 180px leaves room
+     for the panel below it. */
+  --stage-width: min(100%, calc((100vh - 180px) * 5 / 3));
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font:
+    16px/1.55 "Trebuchet MS",
+    Verdana,
+    sans-serif;
+}
+
+main {
+  padding: 16px;
+}
+
+#stage {
+  position: relative;
+  width: var(--stage-width);
+  margin: auto;
+  aspect-ratio: 5/3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--sky);
+  /* Not a border, because that would change the 5/3 shape of the content. */
+  box-shadow:
+    0 0 0 4px var(--snow),
+    0 0 0 6px var(--outline);
+  container-type: size;
+}
+
+#stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: #000;
+}
+
+/* SDL sets an inline size on the canvas, so these need !important. */
+#canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  outline: 0;
+}
+
+#cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px 20px 80px;
+  color: #fff;
+  text-align: center;
+  /* The same layers as in the background of the game's first levels. */
+  background:
+    url("images/arctis1-bottom.png") bottom / auto var(--ground-height) repeat-x,
+    url("images/arctis1-middle.png") bottom var(--ground-height) center repeat-x,
+    url("images/arctis2-middle.png") bottom var(--ground-height) left 200px
+      repeat-x,
+    url("images/arctis3.png") top / 100% auto no-repeat,
+    var(--sky);
+  /* An outline like that of the game's own font. */
+  text-shadow:
+    0 0 3px var(--outline),
+    0 2px 3px var(--outline),
+    0 0 6px var(--outline);
+}
+
+#cover h1 {
+  margin: 0;
+  font-size: clamp(18px, 3vw, 26px);
+  line-height: 1.2;
+}
+
+#cover h1 img {
+  display: block;
+  width: min(420px, 60vw);
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+#cover p {
+  max-width: 46ch;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* The snow on the ground that Tux stands on. */
+#cover::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--ground-height) + 10px);
+  border-top: 2px solid var(--outline);
+  background:
+    linear-gradient(
+      var(--snow) 0 7px,
+      var(--snow-shadow) 10px,
+      transparent 10px
+    ),
+    url("images/arctis1-bottom.png") bottom / auto var(--ground-height) repeat-x;
+  content: "";
+}
+
+/* The game also draws Tux from separate body and arm images (49x48). */
+.tux {
+  position: absolute;
+  bottom: calc(var(--ground-height) + 4px);
+  left: 12%;
+  width: 98px;
+  height: 96px;
+  background:
+    url("images/tux_arms_stand.png") 0 0 / 100% 100%,
+    url("images/tux_body_stand.png") 0 0 / 100% 100%;
+}
+
+/* On a phone there is only room for the logo, the message and the button. */
+@container (max-height: 330px) {
+  #cover {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  #cover h1 {
+    font-size: 14px;
+  }
+
+  #cover h1 img {
+    width: min(150px, 40vw);
+    margin-bottom: 0;
+  }
+
+  #cover p {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  #cover::before,
+  .tux {
+    display: none;
+  }
+}
+
+/* A block of ice with snow on top. */
+button {
+  min-height: 44px;
+  padding: 10px 24px 6px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: linear-gradient(
+    var(--snow) 0 8px,
+    var(--snow-shadow) 8px 10px,
+    #9be4ff 10px,
+    var(--ice)
+  );
+  color: var(--outline);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ice-dark);
+  outline-offset: 2px;
+}
+
+#play {
+  min-width: 160px;
+  font-size: 22px;
+}
+
+progress {
+  width: min(320px, 70vw);
+  height: 18px;
+  overflow: hidden;
+  border: 2px solid var(--outline);
+  border-radius: 9px;
+  background: var(--snow);
+  appearance: none;
+}
+
+/* Browsers drop a rule with an unknown selector, so these cannot be joined. */
+progress::-webkit-progress-bar {
+  background: var(--snow);
+}
+
+progress::-webkit-progress-value {
+  background: var(--ice);
+}
+
+progress::-moz-progress-bar {
+  background: var(--ice);
+}
+
+.panel {
+  width: var(--stage-width);
+  margin: 14px auto 0;
+  padding: 8px 18px;
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: var(--snow);
+  box-shadow: inset 0 -5px 0 var(--snow-shadow);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+kbd {
+  padding: 2px 8px;
+  border: 1px solid var(--ice-dark);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: #d9f1ff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.keys button {
+  margin-left: auto;
+}
+
+.credits {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+a {
+  color: var(--ice-dark);
+}
+
+[hidden] {
+  display: none !important;
+}
