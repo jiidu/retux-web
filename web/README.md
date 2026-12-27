@@ -2,7 +2,7 @@
 
 Runs the unmodified `retux.py` in the browser with
 [Pyodide](https://pyodide.org) and its pygame-ce package. The browser port is
-made by JP Hakoluoto.
+made by [JP Hakoluoto](https://github.com/jiidu).
 
 ## Build and run
 
