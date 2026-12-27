@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Build the browser version of ReTux into web/dist/.
 
-Usage: python3 web/build.py [--all-music]
+Usage: python3 web/build.py
 Needs Python 3.9+, pip and network access. Downloads are cached in web/.cache/.
 """
-import argparse
 import json
 import re
 import shutil
@@ -16,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 # Shown on the page. Increase it whenever the published version changes.
-WEB_VERSION = "0.2.0"
+WEB_VERSION = "0.3.0"
 
 PYODIDE_VERSION = "0.27.7"
 PYODIDE_URL = ("https://github.com/pyodide/pyodide/releases/download/"
@@ -53,12 +52,8 @@ WEB_MODULES = ("web_main.py", "fast_graphics.py")
 SKIPPED_DATA = ("fonts/", "locale/", "sounds/sources/")
 SKIPPED_SUFFIX = ".sfxr"
 
-# Music is the largest part of the download, so only the tracks of the first
-# levels are included by default.
-LAST_LEVEL_WITH_MUSIC = 10
-ALWAYS_INCLUDED_MUSIC = {"theme.ogg", "leveldone.ogg"}
-MUSIC_REFERENCE = re.compile(r'"([\w-]+\.ogg)"')
-LEVEL_NUMBER = re.compile(r"retux-(\d+)")
+# The name ends in a quote in both forms: "cave.ogg" and "play_music cave.ogg".
+MUSIC_REFERENCE = re.compile(r'([\w-]+\.ogg)"')
 
 # Name in dist/ -> file in the extracted Pyodide. Python archives are shipped
 # as .bin, and loader.js maps the original names to these.
@@ -134,39 +129,27 @@ def prepare_libraries():
     return libraries_dir
 
 
-def has_music_by_default(level_path):
-    if level_path.name == "title_screen.json":
-        return True
-    level_number = LEVEL_NUMBER.match(level_path.name)
-    return (level_number is not None
-            and int(level_number[1]) <= LAST_LEVEL_WITH_MUSIC)
-
-
-def default_music():
-    """Return the names of the music files that the first levels use."""
-    map_paths = [DATA_DIR / "worldmaps" / "retux-1.json"]
-    map_paths += filter(has_music_by_default,
-                        (DATA_DIR / "levels").rglob("*.json"))
-
-    tracks = set(ALWAYS_INCLUDED_MUSIC)
-    for map_path in map_paths:
-        tracks.update(MUSIC_REFERENCE.findall(map_path.read_text("utf-8")))
+def used_music():
+    """Return the names of the music files that the game can play."""
+    sources = [ROOT_DIR / "retux.py", *DATA_DIR.rglob("*.json")]
+    tracks = set()
+    for source in sources:
+        tracks.update(MUSIC_REFERENCE.findall(source.read_text("utf-8")))
     # The game looks for an optional intro of a track by this name.
     intros = {track.replace(".ogg", "-start.ogg") for track in tracks}
     return tracks | intros
 
 
-def game_data_files(all_music):
+def game_data_files():
     """Yield (path, name relative to data/) of the data files to include."""
-    included_music = default_music()
+    included_music = used_music()
     for path in sorted(DATA_DIR.rglob("*")):
         name = path.relative_to(DATA_DIR).as_posix()
         if not path.is_file() or path.suffix == SKIPPED_SUFFIX:
             continue
         if name.startswith(SKIPPED_DATA):
             continue
-        is_music = name.startswith("music/")
-        if is_music and not all_music and path.name not in included_music:
+        if name.startswith("music/") and path.name not in included_music:
             continue
         yield path, name
 
@@ -182,7 +165,7 @@ def library_files(libraries_dir):
         yield path, name
 
 
-def pack_game(libraries_dir, all_music):
+def pack_game(libraries_dir):
     """Pack the game, its data and its libraries into dist/game.bin."""
     with zipfile.ZipFile(DIST_DIR / "game.bin", "w", zipfile.ZIP_DEFLATED,
                          compresslevel=9) as archive:
@@ -190,7 +173,7 @@ def pack_game(libraries_dir, all_music):
         archive.write(ROOT_DIR / "COPYING", "game/COPYING")
         for module in WEB_MODULES:
             archive.write(WEB_DIR / module, f"game/{module}")
-        for path, name in game_data_files(all_music):
+        for path, name in game_data_files():
             archive.write(path, f"game/data/{name}")
         for path, name in library_files(libraries_dir):
             archive.write(path, f"game/{name}")
@@ -227,18 +210,12 @@ def write_page():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--all-music", action="store_true",
-        help="include every music track, not just those of the first levels")
-    args = parser.parse_args()
-
     pyodide_dir = prepare_pyodide()
     libraries_dir = prepare_libraries()
 
     shutil.rmtree(DIST_DIR, ignore_errors=True)
     DIST_DIR.mkdir()
-    pack_game(libraries_dir, args.all_music)
+    pack_game(libraries_dir)
     copy_pyodide(pyodide_dir)
     total_bytes = write_page()
 
