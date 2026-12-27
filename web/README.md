@@ -12,6 +12,11 @@ made by [JP Hakoluoto](https://github.com/jiidu).
 The first build downloads about 390 MB into `web/.cache/`. By default only the
 music of the first levels is included; `--all-music` includes everything.
 
+## Publishing
+
+Every push to `main` builds the browser version and publishes it at
+<https://jiidu.github.io/retux-web/> (`.github/workflows/pages.yml`).
+
 ## How it works
 
 - `build.py` packs the game, its libraries and Pyodide into `dist/`.
