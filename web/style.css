@@ -10,6 +10,10 @@
 
   /* Height of the ground image, on which the scenery and Tux stand. */
   --ground-height: 32px;
+
+  /* As large as fits: 5/3 is the game's 800x480 screen, and 180px leaves room
+     for the panel below it. */
+  --stage-width: min(100%, calc((100vh - 180px) * 5 / 3));
 }
 
 * {
@@ -20,6 +24,7 @@
 body {
   min-height: 100vh;
   margin: 0;
+  background: var(--sky);
   color: var(--ink);
   font:
     16px/1.55 "Trebuchet MS",
@@ -27,32 +32,13 @@ body {
     sans-serif;
 }
 
-/* The same layers as in the background of the game's first levels. */
-body,
-#cover {
-  background:
-    url("images/arctis1-bottom.png") bottom / auto var(--ground-height) repeat-x,
-    url("images/arctis1-middle.png") bottom var(--ground-height) center repeat-x,
-    url("images/arctis2-middle.png") bottom var(--ground-height) left 200px
-      repeat-x,
-    url("images/arctis3.png") top / 100% auto no-repeat,
-    var(--sky);
-}
-
-body {
-  background-attachment: fixed;
-}
-
 main {
-  max-width: 1000px;
-  margin: auto;
   padding: 16px;
 }
 
-/* 5/3 is the game's 800x480 screen; 220px leaves room for the panel below. */
 #stage {
   position: relative;
-  width: min(100%, calc((100vh - 220px) * 5 / 3));
+  width: var(--stage-width);
   margin: auto;
   aspect-ratio: 5/3;
   overflow: hidden;
@@ -92,6 +78,14 @@ main {
   padding: 20px 20px 80px;
   color: #fff;
   text-align: center;
+  /* The same layers as in the background of the game's first levels. */
+  background:
+    url("images/arctis1-bottom.png") bottom / auto var(--ground-height) repeat-x,
+    url("images/arctis1-middle.png") bottom var(--ground-height) center repeat-x,
+    url("images/arctis2-middle.png") bottom var(--ground-height) left 200px
+      repeat-x,
+    url("images/arctis3.png") top / 100% auto no-repeat,
+    var(--sky);
   /* An outline like that of the game's own font. */
   text-shadow:
     0 0 3px var(--outline),
@@ -231,8 +225,9 @@ progress::-moz-progress-bar {
 }
 
 .panel {
-  margin-top: 14px;
-  padding: 12px 18px;
+  width: var(--stage-width);
+  margin: 14px auto 0;
+  padding: 8px 18px;
   border: 2px solid var(--outline);
   border-radius: 14px;
   background: var(--snow);
@@ -256,8 +251,12 @@ kbd {
   font-weight: 700;
 }
 
+.keys button {
+  margin-left: auto;
+}
+
 .credits {
-  margin: 8px 0 4px;
+  margin: 4px 0;
   font-size: 14px;
 }
 
