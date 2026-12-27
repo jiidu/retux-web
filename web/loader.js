@@ -138,13 +138,13 @@
   function showLoading() {
     playButton.hidden = true;
     progress.hidden = false;
-    message.textContent = "Ladataan…";
+    message.textContent = "Loading…";
   }
 
   function showEnding(text) {
     message.textContent = text;
     progress.hidden = true;
-    playButton.textContent = "Käynnistä uudelleen";
+    playButton.textContent = "Restart";
     playButton.onclick = () => location.reload();
     playButton.hidden = false;
     cover.hidden = false;
@@ -161,8 +161,8 @@
   async function play() {
     if (!("Suspending" in WebAssembly)) {
       message.textContent =
-        "Tämä selain ei tue tekniikkaa, jota peli tarvitsee (WebAssembly JSPI). " +
-        "Avaa sivu tietokoneen Chromella tai Edgellä.";
+        "This browser lacks a feature the game needs (WebAssembly JSPI). " +
+        "Open the page in Chrome or Edge on a computer.";
       return;
     }
     showLoading();
@@ -173,13 +173,13 @@
       ]);
       pyodide.unpackArchive(gameArchive, "zip", { extractDir: "/" });
       restoreSaves(pyodide);
-      message.textContent = "Käynnistetään peliä…";
+      message.textContent = "Starting the game…";
       canvas.focus();
       await runGame(pyodide);
-      showEnding("Peli päättyi.");
+      showEnding("The game has ended.");
     } catch (error) {
       console.error(error);
-      showEnding(`Peli pysähtyi virheeseen: ${lastLine(error)}`);
+      showEnding(`The game stopped with an error: ${lastLine(error)}`);
     }
   }
 
