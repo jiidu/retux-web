@@ -9,8 +9,8 @@ made by [JP Hakoluoto](https://github.com/jiidu).
     python3 web/build.py
     python3 -m http.server 8000 -d web/dist
 
-The first build downloads about 390 MB into `web/.cache/`. By default only the
-music of the first levels is included; `--all-music` includes everything.
+The first build downloads about 390 MB into `web/.cache/`. The music that
+the game never plays is left out.
 
 ## Publishing
 

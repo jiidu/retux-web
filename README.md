@@ -13,7 +13,7 @@ with nothing to install. The browser port is made by
 - Chrome or Edge on a computer. The game needs WebAssembly JSPI, and the page
   tells you if your browser lacks it.
 - A keyboard. There are no touch controls.
-- A download of about 40 MB on the first visit.
+- A download of about 50 MB on the first visit.
 
 The game is saved in your browser, so clearing the site's data also deletes
 your saves.
