@@ -4,7 +4,6 @@
   const RENAMED_FILES = {
     "python_stdlib.zip": "stdlib.bin",
     pygame_ce: "pygame.bin",
-    "regex-": "regex.bin",
   };
   const SAVED_FILES = [
     "/home/pyodide/.local/share/retux/save_slots.json",
@@ -21,6 +20,7 @@
   const progress = document.getElementById("progress");
   const playButton = document.getElementById("play");
   const fullscreenButton = document.getElementById("fullscreen");
+
 
   const originalFetch = window.fetch.bind(window);
 
@@ -116,7 +116,7 @@
       stderr: (line) => console.warn(line),
     });
     pyodide.canvas.setCanvas2D(canvas);
-    await pyodide.loadPackage(["pygame-ce", "regex"]);
+    await pyodide.loadPackage(["pygame-ce"]);
     return pyodide;
   }
 

@@ -57,6 +57,14 @@ main {
   aspect-ratio: auto;
   border-radius: 0;
   background: #000;
+  display: grid;
+  place-content: center;
+}
+
+/* Keep the 5/3 shape of the game; the rest of the screen stays black. */
+#stage:fullscreen #canvas {
+  width: min(100vw, 100vh * 5 / 3) !important;
+  height: min(100vh, 100vw * 3 / 5) !important;
 }
 
 /* SDL sets an inline size on the canvas, so these need !important. */
@@ -64,8 +72,9 @@ main {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain;
   outline: 0;
+  /* The game is drawn in 800x480 and enlarged by the browser. */
+  image-rendering: pixelated;
 }
 
 #cover {

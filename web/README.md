@@ -24,6 +24,8 @@ Every push to `main` builds the browser version and publishes it at
 - `web_main.py` replaces the engine's frame limiter, `Game.regulate_speed()`,
   with one that waits for the browser's next animation frame. It also enlarges
   the sound buffer, because sound is produced on the same thread as the game.
+- `fast_graphics.py` replaces the slowest drawing functions of the engine. The
+  game is always drawn in 800x480, and the browser enlarges the canvas.
 
 Waiting inside synchronous Python code needs WebAssembly JSPI
 (`WebAssembly.Suspending`). The page tells the player if the browser lacks it.
@@ -32,3 +34,5 @@ Waiting inside synchronous Python code needs WebAssembly JSPI
 
 - English only: the other locales and their fonts are not packed.
 - No touch controls.
+- The scale method in the game's video options has no effect, because the browser
+  does the scaling.
