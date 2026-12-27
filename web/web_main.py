@@ -8,6 +8,7 @@ import runpy
 import sys
 import time
 
+import fast_graphics
 import js
 import pygame
 import sge
@@ -65,6 +66,11 @@ def mixer_pre_init(frequency, size, channels, _buffer):
     original_mixer_pre_init(frequency, size, channels, AUDIO_BUFFER_SAMPLES)
 
 
+def fixed_property(value):
+    """Return a property that always has this value and ignores changes."""
+    return property(lambda self: value, lambda self, new_value: None)
+
+
 def main():
     # Only the English texts are packed into the browser version.
     os.environ["LANGUAGE"] = "en"
@@ -72,8 +78,11 @@ def main():
     pygame.mixer.pre_init = mixer_pre_init
     sge.dsp.Game.regulate_speed = regulate_speed
     # The page has its own fullscreen button; SDL must not resize the canvas.
-    sge.dsp.Game.fullscreen = property(lambda self: False,
-                                       lambda self, value: None)
+    sge.dsp.Game.fullscreen = fixed_property(False)
+    # Draw in the game's own size and let the browser enlarge the canvas, which
+    # costs nothing. Otherwise SGE enlarges every frame to the size of the page.
+    sge.dsp.Game.scale = fixed_property(1)
+    fast_graphics.install()
 
     sys.argv = ["retux.py", "-p"]
     os.chdir(GAME_DIR)

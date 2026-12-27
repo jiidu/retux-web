@@ -15,17 +15,22 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+# Shown on the page. Increase it whenever the published version changes.
+WEB_VERSION = "0.2.0"
+
 PYODIDE_VERSION = "0.27.7"
 PYODIDE_URL = ("https://github.com/pyodide/pyodide/releases/download/"
                f"{PYODIDE_VERSION}/pyodide-{PYODIDE_VERSION}.tar.bz2")
-PYODIDE_PACKAGES = ("pygame-ce", "regex")
+PYODIDE_PACKAGES = ("pygame-ce",)
 # The lock file is written last, so its presence means a complete extraction.
 LOCK_FILE = "pyodide-lock.json"
 PYODIDE_FILES = re.compile(
     r"pyodide/(pyodide\.js|pyodide\.asm\.(js|wasm)|python_stdlib\.zip|"
-    r"pyodide-lock\.json|(pygame_ce|regex)-[^/]*\.whl)$")
+    r"pyodide-lock\.json|pygame_ce-[^/]*\.whl)$")
 
-# The versions the browser version has been tested with.
+# The versions the browser version has been tested with. SGE's optional uniseg
+# is left out: it wraps lines in every language but freezes the game for a
+# moment, and without it SGE wraps at spaces, which is enough for English.
 PYTHON_LIBRARIES = [
     "sge==2.0.2",
     "xsge_gui==2.0",
@@ -33,7 +38,6 @@ PYTHON_LIBRARIES = [
     "xsge_path==1.0.3",
     "xsge_physics==0.13.3",
     "xsge_tiled==2.0",
-    "uniseg==0.10.1",
 ]
 
 WEB_DIR = Path(__file__).resolve().parent
@@ -41,6 +45,9 @@ ROOT_DIR = WEB_DIR.parent
 DATA_DIR = ROOT_DIR / "data"
 CACHE_DIR = WEB_DIR / ".cache"
 DIST_DIR = WEB_DIR / "dist"
+
+# The browser version's own Python code.
+WEB_MODULES = ("web_main.py", "fast_graphics.py")
 
 # Not needed in the browser: only English is supported for now.
 SKIPPED_DATA = ("fonts/", "locale/", "sounds/sources/")
@@ -61,7 +68,6 @@ PYODIDE_DIST_FILES = {
     "pyodide.asm.wasm": "pyodide.asm.wasm",
     "stdlib.bin": "python_stdlib.zip",
     "pygame.bin": "pygame_ce-*.whl",
-    "regex.bin": "regex-*.whl",
 }
 # The page is decorated with the game's own graphics (paths under data/images/).
 PAGE_IMAGES = [
@@ -76,7 +82,7 @@ PAGE_IMAGES = [
 ]
 # The files loader.js downloads with fetch, which the progress bar counts.
 FETCHED_FILES = ["pyodide.asm.wasm", "game.bin", "stdlib.bin", "pygame.bin",
-                 "regex.bin", LOCK_FILE]
+                 LOCK_FILE]
 
 
 def download_pyodide():
@@ -182,7 +188,8 @@ def pack_game(libraries_dir, all_music):
                          compresslevel=9) as archive:
         archive.write(ROOT_DIR / "retux.py", "game/retux.py")
         archive.write(ROOT_DIR / "COPYING", "game/COPYING")
-        archive.write(WEB_DIR / "web_main.py", "game/web_main.py")
+        for module in WEB_MODULES:
+            archive.write(WEB_DIR / module, f"game/{module}")
         for path, name in game_data_files(all_music):
             archive.write(path, f"game/data/{name}")
         for path, name in library_files(libraries_dir):
@@ -213,7 +220,8 @@ def write_page():
     total_bytes = sum((DIST_DIR / name).stat().st_size
                       for name in FETCHED_FILES)
     template = (WEB_DIR / "index.html").read_text("utf-8")
-    page = template.replace("__TOTAL__", str(total_bytes))
+    page = (template.replace("__TOTAL__", str(total_bytes))
+            .replace("__VERSION__", WEB_VERSION))
     (DIST_DIR / "index.html").write_text(page, "utf-8")
     return total_bytes
 
