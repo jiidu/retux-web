@@ -8,7 +8,7 @@
       content="An unofficial browser version of the platform game ReTux. Tux the penguin runs and jumps through snowy levels."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="icon.png" />
+    <link rel="icon" href="images/icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -16,28 +16,35 @@
       <div id="stage">
         <canvas id="canvas" width="800" height="480" tabindex="0"></canvas>
         <div id="cover">
-          <h1>ReTux in the browser</h1>
+          <h1>
+            <img src="images/logo.png" alt="ReTux" width="280" height="93" />
+            in the browser
+          </h1>
           <p id="message">Trial version. The first download is about 40 MB.</p>
           <!-- build.py sets max to the number of bytes to download -->
           <progress id="progress" max="__TOTAL__" value="0" hidden></progress>
           <button id="play">Play</button>
+          <div class="tux"></div>
         </div>
       </div>
-      <div class="keys">
-        <span><kbd>←</kbd> <kbd>→</kbd> move</span>
-        <span><kbd>Space</kbd> jump, enter a level on the map</span>
-        <span><kbd>Ctrl</kbd> action</span>
-        <span><kbd>Shift</kbd> sneak</span>
-        <span><kbd>Enter</kbd> menu / pause</span>
-        <button id="fullscreen">Fullscreen</button>
+      <div class="panel">
+        <div class="keys">
+          <span><kbd>←</kbd> <kbd>→</kbd> move</span>
+          <span><kbd>Space</kbd> jump, enter a level on the map</span>
+          <span><kbd>Ctrl</kbd> action</span>
+          <span><kbd>Shift</kbd> sneak</span>
+          <span><kbd>Enter</kbd> menu / pause</span>
+          <button id="fullscreen">Fullscreen</button>
+        </div>
+        <p class="credits">
+          <strong>Browser port by JP Hakoluoto.</strong>
+          ReTux © The Diligent Circle and other contributors,
+          <a href="COPYING.txt">GPL-3.0</a>; graphics mostly from the SuperTux
+          project. This is an unofficial version. Source code:
+          <a href="https://github.com/jiidu/retux-web">browser version</a>,
+          <a href="https://github.com/retux-game/retux">original game</a>.
+        </p>
       </div>
-      <small>
-        ReTux © The Diligent Circle and other contributors,
-        <a href="COPYING.txt">GPL-3.0</a>; graphics mostly from the SuperTux
-        project. Unofficial browser version. Source code:
-        <a href="https://github.com/jiidu/retux-web">browser version</a>,
-        <a href="https://github.com/retux-game/retux">original game</a>.
-      </small>
     </main>
     <script src="pyodide.js"></script>
     <script src="loader.js"></script>

@@ -63,6 +63,17 @@ PYODIDE_DIST_FILES = {
     "pygame.bin": "pygame_ce-*.whl",
     "regex.bin": "regex-*.whl",
 }
+# The page is decorated with the game's own graphics (paths under data/images/).
+PAGE_IMAGES = [
+    "misc/icon.png",
+    "misc/logo.png",
+    "backgrounds/arctis1-bottom.png",
+    "backgrounds/arctis1-middle.png",
+    "backgrounds/arctis2-middle.png",
+    "backgrounds/arctis3.png",
+    "objects/tux/tux_arms_stand.png",
+    "objects/tux/tux_body_stand.png",
+]
 # The files loader.js downloads with fetch, which the progress bar counts.
 FETCHED_FILES = ["pyodide.asm.wasm", "game.bin", "stdlib.bin", "pygame.bin",
                  "regex.bin", LOCK_FILE]
@@ -193,7 +204,11 @@ def write_page():
     shutil.copy(WEB_DIR / "style.css", DIST_DIR)
     shutil.copy(WEB_DIR / "loader.js", DIST_DIR)
     shutil.copy(ROOT_DIR / "COPYING", DIST_DIR / "COPYING.txt")
-    shutil.copy(DATA_DIR / "images" / "misc" / "icon.png", DIST_DIR)
+
+    images_dir = DIST_DIR / "images"
+    images_dir.mkdir()
+    for image in PAGE_IMAGES:
+        shutil.copy(DATA_DIR / "images" / image, images_dir)
 
     total_bytes = sum((DIST_DIR / name).stat().st_size
                       for name in FETCHED_FILES)
