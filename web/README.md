@@ -22,7 +22,8 @@ Every push to `main` builds the browser version and publishes it at
 - `build.py` packs the game, its libraries and Pyodide into `dist/`.
 - `loader.js` downloads and starts them, and copies the saves to localStorage.
 - `web_main.py` replaces the engine's frame limiter, `Game.regulate_speed()`,
-  with one that waits for the browser's next animation frame.
+  with one that waits for the browser's next animation frame. It also enlarges
+  the sound buffer, because sound is produced on the same thread as the game.
 
 Waiting inside synchronous Python code needs WebAssembly JSPI
 (`WebAssembly.Suspending`). The page tells the player if the browser lacks it.
