@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#dfe9ff, #1b1a4a);
+  --ink: light-dark(#17163f, #eef2ff);
+  --key: light-dark(#fff, #34327a);
+  --accent: #ffd23f;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font:
+    16px/1.55 "Trebuchet MS",
+    Verdana,
+    sans-serif;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 16px;
+}
+
+/* 5/3 is the game's 800x480 screen; 150px leaves room for the key help. */
+#stage {
+  position: relative;
+  width: min(100%, calc((100vh - 150px) * 5 / 3));
+  margin: auto;
+  aspect-ratio: 5/3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #7a68e8;
+}
+
+#stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: #000;
+}
+
+/* SDL sets an inline size on the canvas, so these need !important. */
+#canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  outline: 0;
+}
+
+#cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: #4b3fb5;
+  color: #fff;
+  text-align: center;
+}
+
+#cover h1 {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 52px);
+  line-height: 1.05;
+}
+
+#cover p {
+  max-width: 46ch;
+  margin: 0;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #17163f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+}
+
+progress {
+  width: min(320px, 70vw);
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin: 14px 0 8px;
+}
+
+kbd {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--key);
+  font: inherit;
+  font-weight: 700;
+}
+
+small {
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}

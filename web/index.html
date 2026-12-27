@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <title>ReTux selaimessa</title>
+    <meta
+      name="description"
+      content="Epävirallinen selainversio ReTux-tasohyppelystä. Pingviini Tux juoksee ja hyppii lumisissa kentissä."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <div id="stage">
+        <canvas id="canvas" width="800" height="480" tabindex="0"></canvas>
+        <div id="cover">
+          <h1>ReTux selaimessa</h1>
+          <p id="message">Kokeiluversio. Ensimmäinen lataus on noin 40 Mt.</p>
+          <!-- build.py sets max to the number of bytes to download -->
+          <progress id="progress" max="__TOTAL__" value="0" hidden></progress>
+          <button id="play">Pelaa</button>
+        </div>
+      </div>
+      <div class="keys">
+        <span><kbd>←</kbd> <kbd>→</kbd> liiku</span>
+        <span><kbd>Välilyönti</kbd> hyppää, avaa kentän kartalla</span>
+        <span><kbd>Ctrl</kbd> toiminto</span>
+        <span><kbd>Shift</kbd> hiivi</span>
+        <span><kbd>Enter</kbd> valikko / tauko</span>
+        <button id="fullscreen">Koko näyttö</button>
+      </div>
+      <small>
+        ReTux © The Diligent Circle ja muut tekijät,
+        <a href="COPYING.txt">GPL-3.0</a>; grafiikat pääosin
+        SuperTux-projektista. Epävirallinen selainversio. Lähdekoodi:
+        <a href="https://github.com/jiidu/retux-web">selainversio</a>,
+        <a href="https://github.com/retux-game/retux">alkuperäinen peli</a>.
+      </small>
+    </main>
+    <script src="pyodide.js"></script>
+    <script src="loader.js"></script>
+  </body>
+</html>
