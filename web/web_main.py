@@ -9,11 +9,20 @@ import sys
 import time
 
 import js
+import pygame
 import sge
 from pyodide.ffi import run_sync
 from sge import r
 
 GAME_DIR = "/game"
+
+# The browser asks for sound on the same thread that runs the game, so the
+# buffer has to last longer than a slow frame. SGE's 512 samples (12 ms) are
+# shorter than any frame, which makes Chromium browsers repeat old sound.
+# 2048 samples are about 45 ms; more would make the sound effects lag.
+AUDIO_BUFFER_SAMPLES = 2048
+
+original_mixer_pre_init = pygame.mixer.pre_init
 
 
 class WebClock:
@@ -51,10 +60,16 @@ def regulate_speed(self, fps=None):
     return elapsed_ms
 
 
+def mixer_pre_init(frequency, size, channels, _buffer):
+    """Set up the mixer as SGE asks, but with a buffer that suits browsers."""
+    original_mixer_pre_init(frequency, size, channels, AUDIO_BUFFER_SAMPLES)
+
+
 def main():
     # Only the English texts are packed into the browser version.
     os.environ["LANGUAGE"] = "en"
 
+    pygame.mixer.pre_init = mixer_pre_init
     sge.dsp.Game.regulate_speed = regulate_speed
     # The page has its own fullscreen button; SDL must not resize the canvas.
     sge.dsp.Game.fullscreen = property(lambda self: False,
