@@ -15,6 +15,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+# Shown on the page. Increase it whenever the published version changes.
+WEB_VERSION = "0.2.0"
+
 PYODIDE_VERSION = "0.27.7"
 PYODIDE_URL = ("https://github.com/pyodide/pyodide/releases/download/"
                f"{PYODIDE_VERSION}/pyodide-{PYODIDE_VERSION}.tar.bz2")
@@ -217,7 +220,8 @@ def write_page():
     total_bytes = sum((DIST_DIR / name).stat().st_size
                       for name in FETCHED_FILES)
     template = (WEB_DIR / "index.html").read_text("utf-8")
-    page = template.replace("__TOTAL__", str(total_bytes))
+    page = (template.replace("__TOTAL__", str(total_bytes))
+            .replace("__VERSION__", WEB_VERSION))
     (DIST_DIR / "index.html").write_text(page, "utf-8")
     return total_bytes
 

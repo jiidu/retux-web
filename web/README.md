@@ -27,6 +27,8 @@ Every push to `main` builds the browser version and publishes it at
 - `fast_graphics.py` replaces the slowest drawing functions of the engine. The
   game is always drawn in 800x480, and the browser enlarges the canvas.
 
+The version shown next to the FPS meter is `WEB_VERSION` in `build.py`.
+
 Waiting inside synchronous Python code needs WebAssembly JSPI
 (`WebAssembly.Suspending`). The page tells the player if the browser lacks it.
 

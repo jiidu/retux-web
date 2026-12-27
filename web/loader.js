@@ -11,6 +11,7 @@
   ];
   const STORAGE_PREFIX = "retux:";
   const SAVE_INTERVAL_MS = 3000;
+  const FPS_INTERVAL_MS = 500;
   const BASE_URL = new URL("./", document.baseURI).href;
 
   const stage = document.getElementById("stage");
@@ -21,6 +22,7 @@
   const playButton = document.getElementById("play");
   const fullscreenButton = document.getElementById("fullscreen");
 
+  const fpsMeter = document.getElementById("fps");
 
   const originalFetch = window.fetch.bind(window);
 
@@ -65,9 +67,27 @@
     });
   };
 
+  let fpsPeriodStart = 0;
+  let fpsPeriodFrames = 0;
+
+  function countFrame(time) {
+    fpsPeriodFrames += 1;
+    const elapsedMs = time - fpsPeriodStart;
+    if (elapsedMs >= FPS_INTERVAL_MS) {
+      fpsMeter.textContent = `${Math.round((fpsPeriodFrames * 1000) / elapsedMs)} FPS`;
+      fpsPeriodStart = time;
+      fpsPeriodFrames = 0;
+    }
+  }
+
   // web_main.py uses these two on every frame.
   window.nextFrame = () =>
-    new Promise((resolve) => requestAnimationFrame(() => resolve()));
+    new Promise((resolve) =>
+      requestAnimationFrame((time) => {
+        countFrame(time);
+        resolve();
+      }),
+    );
   window.hideCover = () => {
     cover.hidden = true;
   };

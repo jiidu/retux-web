@@ -77,6 +77,24 @@ main {
   image-rendering: pixelated;
 }
 
+/* Frames per second and the version, on top of the game and the cover. */
+#status {
+  position: absolute;
+  top: 6px;
+  /* The game shows the score in the corner itself. */
+  right: 11%;
+  z-index: 1;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow:
+    0 0 3px var(--outline),
+    0 1px 2px var(--outline);
+  /* Clicks belong to the game below. */
+  pointer-events: none;
+}
+
 #cover {
   position: absolute;
   inset: 0;
