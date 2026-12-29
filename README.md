@@ -8,6 +8,8 @@ levels. This is an unofficial fork that makes the
 with nothing to install. The browser port is made by
 [JP Hakoluoto](https://github.com/jiidu).
 
+![Tux jumping in an icy level with bonus blocks, a snowball enemy and the score](docs/screenshot.webp)
+
 ## Requirements
 
 - Chrome or Edge on a computer. The game needs WebAssembly JSPI, and the page
