@@ -8,6 +8,8 @@ levels. This is an unofficial fork that makes the
 with nothing to install. The browser port is made by
 [JP Hakoluoto](https://github.com/jiidu).
 
+![Tux on a ledge in an icy level](docs/screenshot.webp)
+
 ## Requirements
 
 - Chrome or Edge on a computer. The game needs WebAssembly JSPI, and the page
