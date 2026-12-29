@@ -8,7 +8,7 @@ levels. This is an unofficial fork that makes the
 with nothing to install. The browser port is made by
 [JP Hakoluoto](https://github.com/jiidu).
 
-![Tux on a ledge in an icy level](docs/screenshot.webp)
+![Tux jumping in an icy level with bonus blocks, a snowball enemy and the score](docs/screenshot.webp)
 
 ## Requirements
 
