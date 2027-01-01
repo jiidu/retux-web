@@ -5,8 +5,7 @@
 ReTux is a platform game in which Tux the penguin runs and jumps through snowy
 levels. This is an unofficial fork that makes the
 [original game](https://github.com/retux-game/retux) playable in the browser,
-with nothing to install. The browser port is made by
-[JP Hakoluoto](https://github.com/jiidu).
+with nothing to install.
 
 ![Tux jumping in an icy level with bonus blocks, a snowball enemy and the score](docs/screenshot.webp)
 
@@ -42,7 +41,8 @@ To run the original game on a computer, see [README.txt](README.txt).
 
 ## Credits and license
 
-ReTux © The Diligent Circle and other contributors. The graphics are mostly
+ReTux © The Diligent Circle and other contributors. The browser port is made by
+[JP Hakoluoto](https://github.com/jiidu). The graphics are mostly
 from the SuperTux project. The game is licensed under the
 [GPL-3.0](COPYING); the licenses of the graphics, music and sounds are listed
 in [data/LICENSES](data/LICENSES).
